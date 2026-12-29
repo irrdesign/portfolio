@@ -27,3 +27,8 @@ dialog::backdrop{background:#141312de}
 @media(max-width:729px){header{height:64px}.stage{padding:6% 3%;border-radius:18px}.zoom:after{font:18px/30px Arial;width:30px;right:6px;bottom:6px}
 .top{margin:40px 0 24px}section{display:block;padding:36px 0}h2{margin-top:22px}.pair{grid-template-columns:1fr;gap:16px}.pair img{height:86vw}.path{display:grid;gap:8px;margin:26px 0 48px}.path span{justify-content:start;gap:12px}.path span+span:before{content:'↓'}.next{padding:32px 5%}.next strong{font-size:6vw}}
 @media(prefers-reduced-motion:no-preference){.stage,.top{animation:rise .75s backwards}.stage{animation-delay:.12s}}
+
+.case-contact{display:flex;justify-content:center;margin:0 auto clamp(48px,6vw,100px)}
+.case-contact .btn{background:#c5290c;color:white;text-align:center;padding:16px 28px}
+.case-contact .btn:hover,.case-contact .btn:focus-visible{background:#181818}
+.path,.end{margin-bottom:clamp(36px,4vw,70px)}

@@ -41,6 +41,7 @@ reducedMotion.addEventListener('change',scheduleSlide)
 scheduleSlide()
 projects.forEach(([name,slug,tag,color],i)=>{
  const tile=document.createElement('a')
+ tile.id='project-'+slug
  tile.href='work/'+slug+'.html'
  tile.style.setProperty('--wash','#'+color)
  tile.innerHTML='<span>'+name+'<small>'+tag+' ↗</small></span><div><img loading="lazy" src="work/'+slug+'-1.webp" alt=""></div>'
@@ -52,13 +53,27 @@ function expand(open){
  toggle.textContent=open?'Свернуть':'Все проекты ('+projects.length+')'
  toggle.setAttribute('aria-expanded',open)
 }
-expand(location.hash==='#archive')
+function restoreProject(){
+ const tile=document.getElementById(location.hash.slice(1))
+ const project=tile?.parentElement===$('#gallery')?tile:null
+ expand(location.hash==='#archive' || Boolean(project))
+ if(project){
+   document.fonts.ready.then(()=>{
+     if(location.hash!=='#'+project.id)return
+     project.focus({preventScroll:true})
+     project.scrollIntoView({block:'center',behavior:'instant'})
+   })
+ }else if(location.hash==='#archive'){
+   $('#work').scrollIntoView({behavior:'instant'})
+ }
+}
+restoreProject()
+window.addEventListener('hashchange',restoreProject)
 toggle.onclick=()=>{
  const open=toggle.getAttribute('aria-expanded')!=='true'
  expand(open)
  history.replaceState(null,'',open?'#archive':'#work')
 }
-if(location.hash==='#archive')$('#work').scrollIntoView({behavior:'instant'})
 function fit(){
  const t=$('.type')
  t.style.transform='scale('+$('.hero').clientWidth*.91/t.offsetWidth+','+$('.hero').clientHeight*(innerWidth<730?.26:.55)/t.offsetHeight+')'
