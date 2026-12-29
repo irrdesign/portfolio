@@ -1,0 +1,41 @@
+body{background:#fff;color:#1f1f1f}
+.lead,.mock,.demo,.photos,.palette,.end{border-radius:clamp(20px,2.4vw,48px);overflow:hidden}
+.lead{background:#eee url(hz5.webp) center/cover;aspect-ratio:2.05;display:flex;align-items:center;padding:6%}
+.lead h1{font:normal min(13vw,230px)/1 Georgia,serif;text-transform:uppercase;letter-spacing:-.08em;margin:2vw 0}
+.lead p{margin:0;line-height:1.13;font-size:clamp(18px,2.3vw,40px)}
+.label:before{background:#373313}
+.mock{display:flex;align-items:center;justify-content:center;gap:3%;background:#c9bfb1;padding:6% 4%;margin-top:4vw}
+.mock figure{width:71%}.phone,.mock figure{box-shadow:0 12px 32px #271f162f;border-radius:1vw}
+.phone{width:19%;aspect-ratio:.48;background:#eee url(hz4.webp) center/cover;border:.44vw solid #222;border-radius:2vw;padding:2% 1.1%;font-size:min(1vw,17px)}
+.phone strong{display:block;font-size:1.35em;line-height:1.1;margin:13% 0 8%;letter-spacing:-.05em}
+.phone span,.controls #forward{background:#1f1f1f;color:white;border-radius:4em;padding:.6em 1.3em;font-size:.75em}
+.note{display:block;margin:12px 0}
+.dogs,.photos,.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin:4vw 0}
+.dogs figure{background:#f0f1f1;border-radius:2vw;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.dogs figcaption{font-size:clamp(16px,2vw,34px);line-height:1.1;letter-spacing:-.05em;padding:9%}
+.dogs small{display:block;letter-spacing:0;margin-top:8px}
+.dogs img{width:100%;height:min(19vw,340px);object-fit:contain;object-position:bottom}
+.demo{background:#ddd url(hz2.webp) center right/cover;margin:4vw 0;padding:4%}
+.quiz{width:49%;background:#fff;border-radius:24px;padding:4%;min-height:410px;display:flex;flex-direction:column}
+progress{width:100%;height:6px;accent-color:#373313;margin:16px 0 22px}
+.quiz h3{font:600 clamp(21px,2.1vw,34px)/1.15 M;outline:0}
+#options{display:grid;gap:6px;margin:20px 0}
+#options button{padding:10px 16px;text-align:left;background:#f0f1f1;border-radius:22px}
+#options button[aria-pressed=true]{background:#373313;color:white}
+.controls{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.controls #forward{font-size:16px}button:disabled{opacity:.42;cursor:default}
+.photos{gap:0;background:#f0f1f1}.photos img{width:100%;height:min(40vw,680px);object-fit:cover}.photos img:last-child{object-fit:contain;padding:7%}
+.palette{grid-template-columns:2fr repeat(3,1fr);gap:0;background:#f0f1f1}
+.palette>*{padding:2vw;display:flex;align-items:center;justify-content:center}
+.palette b{background:#dbdcdc;font-size:5vw;letter-spacing:-.07em}
+.palette span:nth-child(3){background:#373313;color:white}.palette span:last-child{background:#1f1f1f;color:white}
+.end{margin-bottom:6vw}.end img{width:100%;display:block}
+@media(max-width:729px){
+.lead{aspect-ratio:.68;background-image:url(hz4.webp);background-position:center 73%;align-items:start;padding:8%}
+.lead h1{font-size:18vw}.lead p{font-size:17px}
+.mock{flex-direction:column;gap:24px;padding:6%}.mock figure{width:100%}.phone{width:58%;border:5px solid #222;border-radius:22px;font-size:3vw;padding:6% 4%}
+.dogs{grid-template-columns:1fr;gap:10px}.dogs figure{flex-direction:row;align-items:center;border-radius:20px}.dogs figcaption{padding:6%;font-size:5vw}.dogs img{width:39%;height:32vw}
+.demo{background:#dbdcdc}.quiz{width:100%;padding:20px 14px;border-radius:14px}.controls #forward{font-size:14px}
+.photos{grid-template-columns:1fr 1fr}.photos img{height:65vw}.photos img:last-child{grid-column:span 2}
+.palette{grid-template-columns:repeat(3,1fr);font-size:13px}.palette b{grid-column:span 3;font-size:14vw}.palette>*{padding:6vw 0}
+}

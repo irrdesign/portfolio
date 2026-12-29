@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Event Makers — Ирина Гоженко</title><link rel="stylesheet" href="../screens.css"><link rel="stylesheet" href="case.css"></head>
+<body style="--wash:#bfc580"><header><a class="logo" href="../index.html">irr.design</a><a href="../index.html#work">← К проектам</a><a href="../index.html#contact">Контакты</a></header>
+<main><div class="top"><div class="label">Ивент-агентство</div><h1>Event Makers</h1></div>
+<div class="stage "><figure><button class="zoom" aria-label="Увеличить — Event Makers"><img src="events-1.webp" alt="Event Makers"></button><figcaption>Event Makers</figcaption></figure></div>
+<section><div class="label">Задача</div><div><h2>События разного масштаба</h2><p>Как показать на одном сайте деловые встречи, фестивали и выездные программы? Организатору важно увидеть опыт агентства именно в своём формате.</p></div></section>
+<section><div class="label">Визуальное решение</div><div><h2>Афиша на первом экране</h2><p>Контурные и плотные буквы делят название на две части. За крупной типографикой идут репортажные кадры. Люди в кадре задают настроение, а фотографии залов показывают масштаб.</p></div></section>
+<div class="pair"><figure><button class="zoom" aria-label="Увеличить — Свет и масштаб площадки"><img src="events-2.webp" alt="Свет и масштаб площадки"></button><figcaption>Свет и масштаб площадки</figcaption></figure><figure><button class="zoom" aria-label="Увеличить — Оформление события"><img src="events-3.webp" alt="Оформление события"></button><figcaption>Оформление события</figcaption></figure></div>
+<section><div class="label">Сценарий</div><div><h2>Выбор по формату</h2><p>Услуги сгруппированы по типам событий. Конференции и корпоративные поездки получили свои разделы. Из верхнего меню можно сразу перейти к кейсам или оставить запрос на мероприятие.</p></div></section>
+<div class="path"><span>Формат</span><span>Примеры событий</span><span>Запрос стоимости</span></div>
+</main><a class="next" href="altay.html"><div>Следующий проект <strong>Алтай Шале ↗</strong></div><img src="altay-1.webp" alt=""></a>
+<dialog aria-label="Просмотр изображения"><button aria-label="Закрыть">×</button><img alt=""></dialog>
+<script>
+const box=document.querySelector('dialog'),large=box.querySelector('img')
+document.querySelectorAll('.zoom').forEach(button=>button.onclick=()=>{
+ const image=button.querySelector('img')
+ large.src=image.src
+ large.alt=image.alt
+ box.showModal()
+})
+box.onclick=()=>box.close()
+</script></body></html>
