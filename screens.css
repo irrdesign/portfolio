@@ -12,7 +12,9 @@ header a:hover,footer>a:last-child:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 32px;border-radius:99px;background:white;color:#171613;font-size:15px;font-weight:bold;transition:.3s}
 .btn:hover,#next:hover{background:#181818;color:white}
 aside{right:6%;width:17%;border-radius:22px;overflow:hidden;background:#1a1616}
-#feature,#feature img{display:block;width:100%}#feature img{aspect-ratio:1.55;object-fit:cover;opacity:.87}
+#feature{display:block;aspect-ratio:1.55}
+#feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#feature img.active{opacity:1}
 #feature span{display:flex;align-items:end;position:absolute;inset:0;padding:0 14px 14px;background:linear-gradient(transparent 35%,#000b);font-size:clamp(14px,1.2vw,24px);font-weight:bold}
 #next,form button{position:absolute;right:10px;top:10px;background:white;border-radius:50%;width:34px;height:34px;color:black;font:22px Arial}
 .lines{height:23px;background:linear-gradient(#c52a0e 0 6px,transparent 6px 11px,#c52a0e 11px 15px,transparent 15px 20px,#c52a0e 20px 22px,transparent 22px);margin-top:5px;border-radius:12px}
@@ -51,7 +53,7 @@ header{height:8%;font-size:13px}.logo{font-size:20px}
 .hero:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#170807ee 88%);pointer-events:none}
 .intro{left:5%;bottom:5%}.intro p{font-size:14px;margin:6px 0 22px}.btn{padding:13px 21px;font-size:14px}
 aside{right:5%;bottom:5%;width:24%;border-radius:14px}
-#feature img{aspect-ratio:.86}#feature span{font-size:12px;padding:6px}#next{width:28px;height:28px;top:6px;right:6px}
+#feature{aspect-ratio:.86}#feature span{font-size:12px;padding:6px}#next{width:28px;height:28px;top:6px;right:6px}
 .paper{padding:60px 0;background-size:200% 100%}
 #about,.heading,#gallery{display:grid;grid-template-columns:1fr;gap:24px}
 #about h2,#about p{grid-column:1;margin:0}h2{font-size:9.6vw}
@@ -81,12 +83,12 @@ h1{font-size:24px}.btn{padding:10px 18px;font-size:13px}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;translate:0 32px}}
 @keyframes letter{from{opacity:0;translate:0 55%;rotate:5deg}}
-@keyframes cover{from{opacity:.2;scale:1.12}}
 .type span{display:inline-block;animation:letter .85s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
 .portrait{animation:rise 1s .14s backwards}
 .intro>* ,aside,.visible{animation:rise .75s cubic-bezier(.2,.7,.2,1) backwards}
 .intro h1{animation-delay:.34s}.intro p{animation-delay:.43s}.intro a{animation-delay:.52s}aside{animation-delay:.58s}
-#feature img.change{animation:cover .55s ease-out}
+#feature img{transition:opacity .8s ease,scale 1.2s ease;scale:1.07}
+#feature img.active{scale:1}
 #next,article,.btn{transition:translate .35s,rotate .4s,background .3s,color .3s}
 #next:hover{rotate:90deg}
 article:hover,.btn:hover{translate:0 -5px}
@@ -99,6 +101,5 @@ article:hover,.btn:hover{translate:0 -5px}
 #gallery div{background:var(--wash);display:grid;place-items:center;aspect-ratio:1.52}
 #gallery img{width:86%;max-height:86%;object-fit:contain;filter:drop-shadow(0 10px 12px #23190930);border-radius:6px}
 #gallery small{text-align:right;margin-left:12px}
-#feature img{object-fit:contain}
 #feature span{background:linear-gradient(transparent 46%,#000d)}
-@media(max-width:729px){#feature img{object-fit:cover}#feature span{line-height:1.08}}
+@media(max-width:729px){#feature span{line-height:1.08}}

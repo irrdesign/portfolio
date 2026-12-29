@@ -1,13 +1,44 @@
 const $=s=>document.querySelector(s)
+const feature=$('#feature')
+const card=feature.closest('aside')
+const featured=projects.slice(0,4)
+const covers=featured.map(([,slug],index)=>{
+ const image=index===0?feature.querySelector('img'):new Image()
+ if(index){
+   image.alt=''
+   image.src='work/'+slug+'-1.webp'
+   feature.prepend(image)
+ }
+ return image
+})
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 let current=0
-function show(){
- const [name,slug]=projects[current]
- $('#feature').href='work/'+slug+'.html'
- $('#feature img').src='work/'+slug+'-1.webp'
- $('#feature span').textContent=name
+let timer
+function scheduleSlide(){
+ clearTimeout(timer)
+ if(reducedMotion.matches || document.hidden || card.querySelector(':focus-visible') ||
+    (matchMedia('(hover: hover)').matches && card.matches(':hover'))) return
+ timer=setTimeout(nextSlide,5000)
 }
-$('#next').onclick=()=>{current=(current+1)%4;show()}
-show()
+function nextSlide(){
+ const next=(current+1)%featured.length
+ if(covers[next].naturalWidth){
+   const [name,slug]=featured[next]
+   covers[current].classList.remove('active')
+   covers[next].classList.add('active')
+   feature.href='work/'+slug+'.html'
+   feature.querySelector('span').textContent=name
+   current=next
+ }
+ scheduleSlide()
+}
+$('#next').onclick=nextSlide
+for(const event of ['mouseenter','mouseleave','focusin','focusout']){
+ card.addEventListener(event,()=>queueMicrotask(scheduleSlide))
+}
+document.addEventListener('visibilitychange',scheduleSlide)
+reducedMotion.addEventListener('change',scheduleSlide)
+scheduleSlide()
 projects.forEach(([name,slug,tag,color],i)=>{
  const tile=document.createElement('a')
  tile.href='work/'+slug+'.html'
@@ -41,9 +72,6 @@ title.replaceChildren(...Array.from(title.textContent,(char,i)=>{
  return letter
 }))
 fit()
-const featureImage=$('#feature img')
-featureImage.addEventListener('load',()=>featureImage.classList.add('change'))
-featureImage.addEventListener('animationend',()=>featureImage.classList.remove('change'))
 if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>{
    entries.forEach(({target,isIntersecting})=>{
